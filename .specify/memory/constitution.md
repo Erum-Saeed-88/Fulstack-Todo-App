@@ -1,55 +1,83 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0
+- Modified principles: Added 6 specific principles for the Todo app
+- Added sections: Security Requirements, Development Workflow
+- Removed sections: None
+- Templates requiring updates: ✅ Updated
+- Follow-up TODOs: None
+-->
+# Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Specs First, Code Second
+All development begins with a detailed specification document. Features must be fully planned and documented in the specs/ directory before any implementation work begins. This ensures clear requirements, reduces rework, and maintains project direction.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Secure by Default
+Security is built into every component from the ground up. All APIs require authentication, user data is isolated, and security best practices are followed without exception. No feature is considered complete without proper security implementation.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. User-Isolated Data
+Every data operation must be filtered by the authenticated user's ID. Users can only access, modify, or delete their own data. This principle is enforced at both the application and database layers with no exceptions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Type Safety Across Stacks
+All data contracts between frontend and backend must be strictly typed. TypeScript interfaces must match backend models exactly, with runtime validation implemented to catch discrepancies early in the development cycle.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Responsive Design Priority
+All user interfaces must work seamlessly across mobile, tablet, and desktop devices. Mobile-first approach is mandatory, with responsive design patterns implemented from the initial development phase.
 
-### [PRINCIPLE_6_NAME]
+### VI. Test-Driven Development
+Features must be developed using TDD methodology. Unit tests, integration tests, and end-to-end tests must be written before or alongside implementation code. All tests must pass before merging to main branch.
 
+## Security Requirements
 
-[PRINCIPLE__DESCRIPTION]
+### Authentication & Authorization
+- JWT tokens must be used for all API authentication
+- Frontend and backend must share the same secret for token validation
+- All API endpoints must validate user identity from token, not URL parameters
+- Session management follows industry best practices
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Data Protection
+- User data must be encrypted in transit using HTTPS
+- Database connections must use SSL encryption
+- Sensitive information must never be logged
+- Passwords must be hashed using bcrypt or similar
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Tech Stack Mandates
+- Frontend: Next.js 16+ with TypeScript and Tailwind CSS
+- Backend: FastAPI with Python 3.9+
+- Database: Neon PostgreSQL with SQLModel ORM
+- Authentication: Better Auth with JWT implementation
+- Package Manager: Use appropriate manager for each stack (npm/pip)
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Code Quality Standards
+- All code must pass linting and formatting checks
+- Type checking must pass without errors
+- All new features require corresponding tests
+- Code reviews are mandatory for all pull requests
+
+### Branching Strategy
+- Main branch is protected and only accepts PRs
+- Feature branches must be created for all new work
+- PRs must have at least one approval before merging
+- Squash and merge strategy is preferred
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development activities for the Todo application. All team members must adhere to these principles and guidelines. Amendments to this constitution require:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. Proposal with clear rationale
+2. Team discussion and feedback period
+3. Approval from project lead
+4. Update to all dependent documents
+
+Changes to this constitution follow semantic versioning:
+- MAJOR: Fundamental changes to development approach or tech stack
+- MINOR: Addition of new principles or requirements
+- PATCH: Clarifications, corrections, or minor adjustments
+
+All specifications, plans, and tasks must align with these constitutional principles. Any deviation must be documented and approved through the amendment process.
+
+**Version**: 1.1.0 | **Ratified**: 2026-02-05 | **Last Amended**: 2026-02-05
